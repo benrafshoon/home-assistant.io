@@ -140,7 +140,7 @@ Because most utilities only release usage/cost data with a 48-hour delay, the in
 You can find the statistics in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%} and search for "opower".
 **For most utilities, this delay means that there will be no data in the energy dashboard for today and likely yesterday** (depending on time of day you are checking).
 
-For utilities that provide near-realtime usage data (Consolidated Edison (ConEd), Orange & Rockland Utilities (ORU), and Eversource) on accounts with hourly or sub-hourly meter reads, the integration polls hourly for completed near-realtime usage hours so electricity consumption appears in the energy dashboard within a few hours. Historical usage, forecasts, and cost data still refresh every 12 hours and replace near-realtime estimates once verified reads are published.
+For utilities that provide near-realtime usage data (Consolidated Edison (ConEd), Orange & Rockland Utilities (ORU), and Eversource) on accounts with hourly or sub-hourly meter reads, the integration polls every 15 minutes for near-realtime usage reads (including the in-progress partial hour) so electricity consumption updates in the energy dashboard throughout the day. Historical usage, forecasts, and cost data still refresh every 12 hours and replace near-realtime estimates once verified reads are published.
 
 At the initial setup, the integration pulls historical monthly usage/cost since the account activation. If the utility provides more granular data, it pulls daily usage/cost for the past 3 years and hourly usage/cost for the past 2 months (note: typically, utilities provide only monthly or daily data for gas).
 After the initial setup, the integration keeps pulling data (twice per day) for the past 30 days to allow for any corrections in the data from the utilities.
@@ -182,7 +182,7 @@ With the above changes your (**{% my config_energy title="Settings > Dashboards 
 
 ## Known limitations
 
-- For most utilities, there is a delay, often for up to a few days, for sensors and statistics to have up-to-date data. For ConEd, ORU, and Eversource hourly electricity accounts, consumption statistics update hourly with near-realtime usage data while cost and forecast data still follow utility publication delays.
+- For most utilities, there is a delay, often for up to a few days, for sensors and statistics to have up-to-date data. For ConEd, ORU, and Eversource hourly electricity accounts, consumption statistics update every 15 minutes with near-realtime usage data while cost and forecast data still follow utility publication delays.
 - For some utilities, there are no usage/cost sensors added by this integration, or they may constantly show a value of `0`. This is expected and fine; you should use the statistics instead.
 - For some utilities, the usage/cost sensors might disappear or become unavailable at the beginning of your bill period.
 - Sensors for typical monthly usage and cost are not populated for accounts younger than a year.
